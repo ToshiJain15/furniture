@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="section" style="margin-top: 80px;">
+    <div class="luxury-container">
+        <div class="section-title-wrap" style="margin-bottom: 2rem;">
+            <span class="luxury-subtitle">Secure Checkout</span>
+            <h1 class="luxury-title" style="font-size: 2.5rem;">Final Details</h1>
+            <div style="width: 40px; height: 1px; background: var(--accent-gold); margin: 1.5rem auto;"></div>
+        </div>
+
+        <div class="split-section" style="align-items: flex-start;">
+            <div class="split-content"
+                style="background: var(--bg-secondary); padding: 2.5rem; border: 1px solid var(--border-luxury);">
+                <form action="{% url 'furniture:checkout' %}" method="post">
+                    {% csrf_token %}
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                        <div>
+                            <label class="luxury-subtitle"
+                                style="font-size: 0.7rem; margin-bottom: 0.5rem; display: block;">First Name</label>
+                            <input type="text" name="first_name" required
+                                style="width: 100%; padding: 0.8rem; background: transparent; border: 1px solid var(--border-luxury); color: #fff; font-family: 'Inter';">
+                        </div>
+                        <div>
+                            <label class="luxury-subtitle"
+                                style="font-size: 0.7rem; margin-bottom: 0.5rem; display: block;">Last Name</label>
+                            <input type="text" name="last_name" required
+                                style="width: 100%; padding: 0.8rem; background: transparent; border: 1px solid var(--border-luxury); color: #fff; font-family: 'Inter';">
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label class="luxury-subtitle"
+                            style="font-size: 0.7rem; margin-bottom: 0.5rem; display: block;">Email Address</label>
+                        <input type="email" name="email" required
+                            style="width: 100%; padding: 0.8rem; background: transparent; border: 1px solid var(--border-luxury); color: #fff; font-family: 'Inter';">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label class="luxury-subtitle"
+                            style="font-size: 0.7rem; margin-bottom: 0.5rem; display: block;">Delivery Address</label>
+                        <input type="text" name="address" required
+                            style="width: 100%; padding: 0.8rem; background: transparent; border: 1px solid var(--border-luxury); color: #fff; font-family: 'Inter';">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                        <div>
+                            <label class="luxury-subtitle"
+                                style="font-size: 0.7rem; margin-bottom: 0.5rem; display: block;">City</label>
+                            <input type="text" name="city" required
+                                style="width: 100%; padding: 0.8rem; background: transparent; border: 1px solid var(--border-luxury); color: #fff; font-family: 'Inter';">
+                        </div>
+                        <div>
+                            <label class="luxury-subtitle"
+                                style="font-size: 0.7rem; margin-bottom: 0.5rem; display: block;">Postal Code</label>
+                            <input type="text" name="postal_code" required
+                                style="width: 100%; padding: 0.8rem; background: transparent; border: 1px solid var(--border-luxury); color: #fff; font-family: 'Inter';">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-luxury clickable"
+                        style="width: 100%; border-color: var(--accent-gold); padding: 1.2rem;">Proceed to
+                        Payment</button>
+                </form>
+            </div>
+
+            <div class="split-content" style="padding-left: 5%;">
+                <div
+                    style="background: var(--bg-secondary); padding: 2.5rem; border: 1px solid var(--border-luxury); position: sticky; top: 100px;">
+                    <h3 class="serif" style="font-size: 1.5rem; margin-bottom: 1.5rem;">Summary</h3>
+
+                    <div style="margin-bottom: 1.5rem; max-height: 250px; overflow-y: auto; padding-right: 10px;">
+                        {% for item in cart_items %}
+                        <div style="display: flex; gap: 1rem; margin-bottom: 1rem; align-items: center;">
+                            <div
+                                style="width: 50px; height: 50px; flex-shrink: 0; border: 1px solid var(--border-luxury);">
+                                {% if item.product.image %}
+                                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}"
+                                    style="width: 100%; height: 100%; object-fit: cover;">
+                                {% else %}
+                                <img src="{% static 'images/placeholder.jpg' %}" alt="{{ item.product.name }}"
+                                    style="width: 100%; height: 100%; object-fit: cover;">
+                                {% endif %}
+                            </div>
+                            <div style="flex: 1;">
+                                <h4 style="font-size: 0.9rem; margin-bottom: 0.2rem; font-weight: normal;">
+                                    {{item.product.name}}</h4>
+                                <span style="font-size: 0.7rem; color: var(--text-muted);">Qty: {{item.quantity}}</span>
+                            </div>
+                            <div style="text-align: right;">
+                                <span style="font-size: 0.9rem; color: var(--accent-gold);">₹{{item.item_total}}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div style="height: 1px; background: var(--border-luxury); margin-bottom: 1.5rem;"></div>
+
+                    <div
+                        style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; color: var(--text-muted);">
+                        <span>Subtotal</span>
+                        <span>₹{{ total_price }}</span>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; margin-bottom: 2rem; color: var(--text-muted);">
+                        <span>Shipping</span>
+                        <span style="color: var(--accent-gold);">Complimentary</span>
+                    </div>
+                    <div
+                        style="border-top: 1px solid var(--border-luxury); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: flex-end;">
+                        <span class="luxury-subtitle">Total Investment</span>
+                        <span
+                            style="font-size: 2rem; color: var(--accent-gold); font-family: 'Playfair Display';">₹{{total_price}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

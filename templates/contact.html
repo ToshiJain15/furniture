@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="section" style="margin-top: 60px;">
+    <div class="luxury-container">
+        <div class="section-title-wrap" style="margin-bottom: 1.5rem;">
+            <span class="luxury-subtitle">Private Inquiry</span>
+            <h1 class="luxury-title" style="font-size: 2.5rem;">Connect with Us</h1>
+            <div style="width: 40px; height: 1px; background: var(--accent-gold); margin: 1.5rem auto;"></div>
+        </div>
+
+        <div class="split-section" style="align-items: flex-start;">
+            <div class="split-content">
+                <div style="margin-bottom: 2rem;">
+                    <h4 class="luxury-subtitle" style="color: var(--accent-gold); margin-bottom: 1rem;">Studio &
+                        Warehouse</h4>
+                    <p style="color: var(--text-pure); font-size: 1rem; line-height: 1.6;">
+                        H-194, RIICO, Mandore Industrial Area,<br>
+                        Jodhpur, Rajasthan, 342027
+                    </p>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <h4 class="luxury-subtitle" style="color: var(--accent-gold); margin-bottom: 1rem;">Direct
+                        Correspondence</h4>
+                    <p style="color: var(--text-pure); font-size: 1rem; line-height: 1.6;">
+                        Phone: +91 7425828368<br>
+                        Inquiry: View on Indiamart / Instagram
+                    </p>
+                </div>
+
+                <a href="https://www.google.co.in/maps/dir//26.30660200,73.03886400" target="_blank" class="btn-luxury"
+                    style="display: inline-block;">View on Map</a>
+            </div>
+
+            <div class="split-content"
+                style="background: var(--bg-secondary); padding: 2.5rem; border: 1px solid var(--border-luxury);">
+                <h3 class="serif" style="font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center;">Send an Inquiry
+                </h3>
+                <form>
+                    <div style="margin-bottom: 1rem;">
+                        <label class="luxury-subtitle"
+                            style="font-size: 0.7rem; margin-bottom: 0.5rem; display: block;">Full Name</label>
+                        <input type="text" placeholder="Your Distinguished Name"
+                            style="width: 100%; padding: 0.8rem; background: transparent; border: 1px solid var(--border-luxury); color: #fff; font-family: 'Inter';">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label class="luxury-subtitle"
+                            style="font-size: 0.7rem; margin-bottom: 0.5rem; display: block;">Email Address</label>
+                        <input type="email" placeholder="email@address.com"
+                            style="width: 100%; padding: 0.8rem; background: transparent; border: 1px solid var(--border-luxury); color: #fff; font-family: 'Inter';">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label class="luxury-subtitle"
+                            style="font-size: 0.7rem; margin-bottom: 0.5rem; display: block;">Your Message</label>
+                        <textarea rows="3" placeholder="How may we assist you?"
+                            style="width: 100%; padding: 0.8rem; background: transparent; border: 1px solid var(--border-luxury); color: #fff; font-family: 'Inter'; line-height: 1.6;"></textarea>
+                    </div>
+                    <button type="button" class="btn-luxury clickable"
+                        style="width: 100%; border-color: var(--accent-gold);">Submit Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

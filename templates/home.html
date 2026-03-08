@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-sub">EST. 2021 — JODHPUR</span>
+        <h1>The Art of Living <span class="serif" style="display: block; font-style: italic; font-size: 0.8em; margin-top: 10px;">Redefined</span></h1>
+        <a href="#collections" class="btn-luxury clickable">Discover the Collection</a>
+    </div>
+</section>
+
+<section id="collections" class="section">
+    <div class="section-title-wrap">
+        <span class="luxury-subtitle">Curated Creations</span>
+        <h2 class="luxury-title">Timeless Masterpieces</h2>
+        <div style="width: 60px; height: 1px; background: var(--accent-gold); margin: 2rem auto;"></div>
+    </div>
+
+    <div class="grid-luxury">
+        {% for product in featured_products %}
+        <div class="card-luxury">
+            <div class="card-media">
+                {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}<img src="{% static 'images/placeholder.jpg' %}" alt="{{ product.name }}">{% endif %}
+                <div class="card-overlay">
+                    <a href="{% url 'furniture:product_detail' product.slug %}" class="btn-luxury" style="padding: 0.8rem 2rem;">Explore</a>
+                </div>
+            </div>
+            <div class="card-content">
+                <span class="card-cat">{{ product.category.name }}</span>
+                <h3>{{ product.name }}</h3>
+                <span class="card-price">{% if product.price %}₹{{ product.price }}{% else %}Price on Request{% endif %}</span>
+            </div>
+        </div>
+        {% empty %}
+        <p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase;">Awaiting the next masterpiece.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section" style="background: var(--bg-secondary); border-top: 1px solid var(--border-luxury); border-bottom: 1px solid var(--border-luxury);">
+    <div class="luxury-container">
+        <div class="split-section">
+            <div class="split-media">
+                <img src="{% if featured_products.0 %}{{ featured_products.0.image.url }}{% else %}{% static 'images/placeholder.jpg' %}{% endif %}" alt="Luxury Detail">
+            </div>
+            <div class="split-content" style="padding-left: 5%;">
+                <span class="luxury-subtitle">The Heritage</span>
+                <h2 class="luxury-title" style="font-size: 3rem; margin: 1rem 0;">Handcrafted in Jodhpur</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2.5rem; line-height: 2;">Every piece is a testament to the rich heritage of Mandore Industrial Area. We blend generational craftsmanship with forward-thinking ergonomics to deliver furniture that transcends time.</p>
+                <a href="{% url 'furniture:about' %}" class="btn-luxury">Explore the Legacy</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-title-wrap">
+        <span class="luxury-subtitle">Bespoke Experience</span>
+        <h2 class="luxury-title">By Category</h2>
+    </div>
+    <div class="grid-luxury" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+        {% for category in categories %}
+        <a href="{% url 'furniture:product_detail' category.slug %}" class="card-luxury clickable" style="padding: 4rem 2rem; text-align: center; border: 1px solid var(--border-luxury);">
+            <h3 style="font-size: 1.8rem; letter-spacing: 2px;">{{ category.name }}</h3>
+            <span class="luxury-subtitle" style="margin-top: 1rem; display: block; letter-spacing: 1px;">Explore Collections</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="section" style="margin-top: 60px;">
+    <div class="luxury-container">
+        <div class="split-section" style="align-items: flex-start;">
+            <div class="split-media" style="height: 500px; position: sticky; top: 100px;">
+                {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}<img
+                    src="{% static 'images/placeholder.jpg' %}" alt="{{ product.name }}">{% endif %}
+            </div>
+            <div class="split-content" style="padding-left: 5%;">
+                <span class="luxury-subtitle">{{ product.category.name }}</span>
+                <h1 class="luxury-title" style="font-size: 3rem; margin: 1rem 0;">{{ product.name }}</h1>
+                <p class="card-price" style="font-size: 1.8rem; margin-bottom: 2rem; color: var(--accent-gold);">{% if
+                    product.price %}₹{{ product.price }}{% else %}Price on Request{% endif %}</p>
+
+                <div style="margin-bottom: 2.5rem;">
+                    <h4 class="luxury-subtitle" style="margin-bottom: 1rem; color: var(--text-pure);">The Narrative</h4>
+                    <p style="color: var(--text-muted); line-height: 1.8; font-size: 1rem;">{{ product.description }}
+                    </p>
+                </div>
+
+                {% if features_list %}
+                <div style="margin-bottom: 2.5rem;">
+                    <h4 class="luxury-subtitle" style="margin-bottom: 1rem; color: var(--text-pure);">Specifications
+                    </h4>
+                    <ul style="list-style: none;">
+                        {% for feature in features_list %}
+                        <li
+                            style="margin-bottom: 1.2rem; color: var(--text-muted); display: flex; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.8rem;">
+                            <span
+                                style="width: 8px; height: 1px; background: var(--accent-gold); margin-right: 1.5rem;"></span>
+                            {{ feature }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <div style="display: flex; gap: 2rem; align-items: center;">
+                    {% if product.price %}
+                    <form action="{% url 'furniture:add_to_cart' product.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-luxury" style="padding: 1.2rem 3rem;">Add to
+                            Collection</button>
+                    </form>
+                    {% else %}
+                    <a href="{% url 'furniture:contact' %}" class="btn-luxury" style="padding: 1.2rem 3rem;">Request
+                        Price</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if related_products %}
+<section class="section" style="border-top: 1px solid var(--border-luxury);">
+    <div class="section-title-wrap">
+        <span class="luxury-subtitle">Complementary Creations</span>
+        <h2 class="luxury-title">Curated Pairings</h2>
+    </div>
+    <div class="grid-luxury">
+        {% for related in related_products %}
+        <div class="card-luxury">
+            <div class="card-media" style="height: 350px;">
+                {% if related.image %}<img src="{{ related.image.url }}" alt="{{ related.name }}">{% else %}<img
+                    src="{% static 'images/placeholder.jpg' %}" alt="{{ related.name }}">{% endif %}
+                <div class="card-overlay">
+                    <a href="{% url 'furniture:product_detail' related.slug %}" class="btn-luxury">Explore</a>
+                </div>
+            </div>
+            <div class="card-content">
+                <span class="card-cat">{{ related.category.name }}</span>
+                <h3>{{ related.name }}</h3>
+                <span class="card-price">{% if related.price %}₹{{ related.price }}{% else %}Price on Request{% endif
+                    %}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

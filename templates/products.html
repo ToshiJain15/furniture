@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="section" style="margin-top: 60px;">
+    <div class="section-title-wrap" style="margin-bottom: 2rem;">
+        <span class="luxury-subtitle">Bespoke Collection</span>
+        <h1 class="luxury-title" style="font-size: 2.5rem;">
+            {% if category %}{{ category.name }}{% else %}Our Collection{% endif %}
+        </h1>
+        <div style="width: 40px; height: 1px; background: var(--accent-gold); margin: 1.5rem auto;"></div>
+
+        <div style="margin-top: 2rem; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'furniture:product_list' %}" class="clickable"
+                style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: {% if not category %}var(--accent-gold){% else %}var(--text-muted){% endif %};">All</a>
+            {% for cat in categories %}
+            <a href="{% url 'furniture:product_detail' cat.slug %}" class="clickable"
+                style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: {% if category == cat %}var(--accent-gold){% else %}var(--text-muted){% endif %};">
+                {{ cat.name }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="grid-luxury">
+        {% for product in products %}
+        <div class="card-luxury">
+            <div class="card-media">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                <img src="{% static 'images/placeholder.jpg' %}" alt="{{ product.name }}">
+                {% endif %}
+                <div class="card-overlay">
+                    <a href="{% url 'furniture:product_detail' product.slug %}" class="btn-luxury">View Details</a>
+                </div>
+            </div>
+            <div class="card-content">
+                <span class="card-cat">{{ product.category.name }}</span>
+                <h3>{{ product.name }}</h3>
+                <span class="card-price">
+                    {% if product.price %}
+                    ₹{{ product.price }}
+                    {% else %}
+                    Price on Request
+                    {% endif %}
+                </span>
+
+                {% if product.price %}
+                <form action="{% url 'furniture:add_to_cart' product.id %}" method="post" style="margin-top: 1.5rem;">
+                    {% csrf_token %}
+                    <button type="submit" class="clickable"
+                        style="background: transparent; border: none; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-gold); border-bottom: 1px solid transparent;">Add
+                        to Collection +</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p
+            style="grid-column: 1/-1; text-align: center; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase;">
+            The collection is currently evolving.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

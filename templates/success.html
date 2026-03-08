@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="section" style="margin-top: 80px; text-align: center;">
+    <div class="luxury-container" style="max-width: 600px;">
+        <div
+            style="width: 60px; height: 60px; border: 1px solid var(--accent-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+        <span class="luxury-subtitle">Investment Confirmed</span>
+        <h1 class="luxury-title" style="font-size: 2.5rem; margin: 1.5rem 0;">A Legacy Begins</h1>
+        <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 2rem;">
+            Thank you for choosing Guru Chairs. Your order <strong>#{{ order.id }}</strong> has been successfully
+            placed. Our artisans will begin preparing your selection shortly.
+        </p>
+        <a href="{% url 'furniture:home' %}" class="btn-luxury" style="padding: 1rem 3rem;">Return Home</a>
+    </div>
+</section>
+{% endblock %}

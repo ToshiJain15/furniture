@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GURU CHAIRS | Ultra Luxury Furniture{% endblock %}</title>
+    <meta name="description" content="Discover the pinnacle of furniture craftsmanship with Guru Chairs. Bespoke office, cafe, and home luxury.">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header id="main-header">
+        <a href="{% url 'furniture:home' %}" class="logo">Guru Chairs</a>
+        <nav>
+            <ul>
+                <li><a href="{% url 'furniture:home' %}">Home</a></li>
+                <li><a href="{% url 'furniture:product_list' %}">Collections</a></li>
+                <li><a href="{% url 'furniture:about' %}">Our Legacy</a></li>
+                <li><a href="{% url 'furniture:contact' %}">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <a href="{% url 'furniture:cart_detail' %}" class="cart-icon clickable">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M6 2L3 6V20C3 20.5304 3.21071 21.0391 3.58579 21.4142C3.96086 21.7893 4.46957 22 5 22H19C19.5304 22 20.0391 21.7893 20.4142 21.4142C20.7893 21.0391 21 20.5304 21 20V6L18 2H6Z" />
+                    <path d="M3 6H21" /><path d="M16 10C16 11.0609 15.5786 12.0783 14.8284 12.8284C14.0783 13.5786 13.0609 14 12 14C10.9391 14 9.92172 13.5786 9.17157 12.8284C8.42143 12.0783 8 11.0609 8 10" />
+                </svg>
+                <span class="cart-count">{{ cart_count }}</span>
+            </a>
+            <a href="{% url 'furniture:contact' %}" class="btn-luxury clickable" style="padding: 0.6rem 1.5rem; font-size: 0.7rem;">Inquire</a>
+        </div>
+    </header>
+
+    <main>{% block content %}{% endblock %}</main>
+
+    <footer>
+        <div class="footer-main">
+            <div class="footer-info">
+                <h3 class="logo" style="margin-bottom: 1.5rem;">Guru Chairs</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 300px;">Defined by excellence, driven by heritage. Crafting the finest furniture in Jodhpur since 2021.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Collections</h4>
+                <ul>
+                    <li><a href="{% url 'furniture:product_detail' 'office-chairs' %}">Office Chairs</a></li>
+                    <li><a href="{% url 'furniture:product_detail' 'sofa-sets' %}">Sofa Sets</a></li>
+                    <li><a href="{% url 'furniture:product_detail' 'cafe-restaurant' %}">Cafe & Restaurant</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="{% url 'furniture:about' %}">Our Legacy</a></li>
+                    <li><a href="{% url 'furniture:contact' %}">Visit Us</a></li>
+                    <li><a href="{% url 'furniture:contact' %}">Inquiry</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Location</h4>
+                <ul><li>H-194, RIICO, Mandore</li><li>Jodhpur, Rajasthan</li><li>India, 342027</li></ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 GURU CHAIRS. ALL RIGHTS RESERVED. CRAFTED BY ANTIGRAVITY.</p></div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function () {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) { header.classList.add('scrolled'); } else { header.classList.remove('scrolled'); }
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

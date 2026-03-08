@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="section" style="margin-top: 60px;">
+    <div class="luxury-container">
+        <div class="section-title-wrap" style="margin-bottom: 1.5rem;">
+            <span class="luxury-subtitle">Our Legacy</span>
+            <h1 class="luxury-title" style="font-size: 3rem;">Defined by Excellence</h1>
+            <div style="width: 60px; height: 1px; background: var(--accent-gold); margin: 1.5rem auto;"></div>
+        </div>
+
+        <div class="split-section" style="margin-bottom: 60px; align-items: center;">
+            <div class="split-content">
+                <h2 class="serif" style="font-size: 2.5rem; margin-bottom: 2rem; color: var(--accent-gold);">The Jodhpur
+                    Signature</h2>
+                <p style="color: var(--text-muted); line-height: 2.2; font-size: 1.1rem; margin-bottom: 2rem;">
+                    Guru Chairs is a premier Trader and Distributor based in the historic city of Jodhpur, Rajasthan.
+                    Established in 2021, we have quickly ascended as a trusted name in the industry, specializing in
+                    Bespoke Office Seating, Boutique Cafe Furniture, and Luxury Living solutions.
+                </p>
+                <p style="color: var(--text-muted); line-height: 2.2; font-size: 1.1rem;">
+                    Our philosophy is simple: Furniture should not only be functional but a statement of character.
+                    Every curve, stitch, and finish is inspected to meet our 'Ultra Luxury' standard.
+                </p>
+            </div>
+            <div class="split-media" style="height: 400px;">
+                <img src="{% if featured_products.1 %}{{ featured_products.1.image.url }}{% else %}{% static 'images/placeholder.jpg' %}{% endif %}"
+                    alt="Luxury Craft">
+            </div>
+        </div>
+
+        <div class="grid-luxury" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+            <div class="card-luxury" style="padding: 4rem 2rem; text-align: center;">
+                <h3 style="color: var(--accent-gold); font-size: 2.5rem;">3+</h3>
+                <span class="luxury-subtitle" style="margin-top: 1rem; display: block;">Years of Mastery</span>
+            </div>
+            <div class="card-luxury" style="padding: 4rem 2rem; text-align: center;">
+                <h3 style="color: var(--accent-gold); font-size: 2.5rem;">500+</h3>
+                <span class="luxury-subtitle" style="margin-top: 1rem; display: block;">Curated Designs</span>
+            </div>
+            <div class="card-luxury" style="padding: 4rem 2rem; text-align: center;">
+                <h3 style="color: var(--accent-gold); font-size: 2.5rem;">Global</h3>
+                <span class="luxury-subtitle" style="margin-top: 1rem; display: block;">Design Inspiration</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
